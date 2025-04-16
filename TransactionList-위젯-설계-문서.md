@@ -14,37 +14,44 @@ src/
 ├── entities/
 │   └── transaction/
 │       ├── components/
-│       │   ├── TransactionItem.tsx
-│       │   └── DayGroupHeader.tsx
-│       ├── model.ts
-│       ├── utils.ts
-│       └── index.ts
+│       │   ├── TransactionItem.tsx      # 개별 거래 아이템 (카테고리/내용/금액/삭제/수정)
+│       │   └── DayGroupHeader.tsx       # 일자별 그룹 헤더 + 수입/지출 합계 표시
+│       ├── model.ts                     # 거래 데이터 타입, 유틸, 색상 등의 도메인 정의
+│       ├── utils.ts                     # 날짜 정렬, 금액 포맷 등 렌더링 유틸 함수
+│       └── index.ts                     # export 집합
 
 ├── features/
 │   ├── addTransaction/
-│   │   ├── components/InputBar.tsx
-│   │   ├── hooks/useTransactionForm.ts
-│   │   ├── model.ts
-│   │   └── index.tsx
+│   │   ├── components/
+│   │   │   └── InputBar.tsx             # 날짜/금액/카테고리/결제수단 입력 UI
+│   │   ├── hooks/
+│   │   │   └── useTransactionForm.ts    # 입력 상태 로직, 입력값 포맷
+│   │   ├── model.ts                     # useReducer 등으로 입력 상태 정의
+│   │   └── index.tsx                    # AddTransaction 전체 컴포넌트 export
 │
 │   ├── changeTransaction/
-│   │   ├── hooks/useEditMode.ts
-│   │   └── model.ts
+│   │   ├── hooks/
+│   │   │   └── useEditMode.ts           # 수정 중인 아이템 id, 상태 관리
+│   │   └── model.ts                     # 수정 모드 진입/해제 이벤트 핸들링
 │
 │   ├── deleteTransaction/
-│   │   ├── components/ConfirmDeleteModal.tsx
-│   │   ├── hooks/useDeleteTransaction.ts
+│   │   ├── components/
+│   │   │   └── ConfirmDeleteModal.tsx   # 삭제 확인 모달 컴포넌트
+│   │   ├── hooks/
+│   │   │   └── useDeleteTransaction.ts  # 삭제 로직 및 상태 관리
 │   │   └── index.tsx
 │
 │   └── filterByCategory/
-│       ├── components/CategoryCheck.tsx
-│       ├── hooks/useTransactionFilter.ts
-│       └── model.ts
+│       ├── components/
+│       │   └── CategoryCheck.tsx        # 수입/지출 필터 토글 UI
+│       ├── hooks/
+│       │   └── useTransactionFilter.ts  # 필터 상태 로직
+│       └── model.ts                     # 필터 관련 enum/type 정의
 
 ├── widgets/
 │   └── TransactionList/
-│       ├── index.tsx
-│       └── layout.tsx
+│       ├── index.tsx                    # 위젯의 통합 렌더링 포인트
+│       └── layout.tsx                   # InputBar + Filter + List 구성 레이아웃
 ```
 
 ---
