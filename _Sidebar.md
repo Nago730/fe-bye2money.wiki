@@ -19,8 +19,12 @@
 ## 📂 설계 문서
 - [설계/Header 기능 문서](설계%20Header%20기능%20문서)
 - [설계/디렉토리 구조 문서](설계%2F디렉토리%20구조%20문서)
-- [위젯/TransactionList 설계 문서](TransactionList%20위젯%20설계%20문서)
 - [위젯/Header 설계 문서](Header%20위젯%20설계%20문서%20)
+- [위젯/TransactionList 설계 문서](TransactionList%20위젯%20설계%20문서)
+- [위젯/StatsSummary 설계 문서](StatsSummary%20위젯%20설계%20문서)
+- [위젯/CalendarPanel 설계 문서](CalendarPanel%20위젯%20설계%20문서)
+- [기능/AddTransaction 설계 문서](AddTransaction%20기능%20설계%20문서)
+- [기능/ConfirmDeleteModal 설계 문서](ConfirmDeleteModal%20기능%20설계%20문서)
 
 ## 📚 학습 문서
 - [학습/React SPA 디렉토리 구조 및 역할](학습%20React%20SPA%20디렉토리%20구조%20및%20역할)
