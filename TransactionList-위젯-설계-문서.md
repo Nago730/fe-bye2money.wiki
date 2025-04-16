@@ -70,29 +70,29 @@ src/
 
 ## 🧱 포함 기능별 역할
 
-### 1. `addTransaction`
-- 날짜, 금액, 카테고리, 결제수단, 내용 입력
-- 수입/지출 전환 버튼 (플러스/마이너스)
-- 금액 쉼표 자동 포맷팅
-- [확인] 클릭 시 거래 추가
-
-### 2. `transaction`
+### 1. `entities/transaction`
 - 거래 내역 렌더링
 - 날짜별 그룹화, 일자 헤더, 일별 총합 표시
 - 금액 스타일 (수입: 초록 / 지출: 빨강)
 - 정렬: 일자 > 시간 기준 내림차순
 
-### 3. `filterByCategory`
+### 2. `features/addTransaction`
+- 날짜, 금액, 카테고리, 결제수단, 내용 입력
+- 수입/지출 전환 버튼 (플러스/마이너스)
+- 금액 쉼표 자동 포맷팅
+- [확인] 클릭 시 거래 추가
+
+### 3. `features/filterByCategory`
 - 수입 / 지출 필터 토글
 - 기본: 둘 다 on
 - 하나만 on일 경우 해당 내역만 표시
 
-### 4. `changeTransaction`
+### 4. `features/changeTransaction`
 - 리스트 아이템 클릭 시 수정 모드 진입
 - 입력 바에 기존 내역 내용 반영
 - 수정 후 확인 시 기존 내역 갱신
 
-### 5. `deleteTransaction`
+### 5. `features/deleteTransaction`
 - 리스트 아이템 hover 시 삭제 버튼
 - 삭제 버튼 클릭 → 확인 모달
 - 삭제 시 1초 지연 후 제거
