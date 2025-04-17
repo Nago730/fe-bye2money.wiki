@@ -27,7 +27,7 @@
 - [기능/ConfirmDeleteModal 설계 문서](ConfirmDeleteModal%20기능%20설계%20문서)
 
 ## 📂파일 & 코드 문서
-- [App/](App/)
+- [App/](Directory-App)
 
 ## 📚 학습 문서
 - [학습/React SPA 디렉토리 구조 및 역할](학습%20React%20SPA%20디렉토리%20구조%20및%20역할)
