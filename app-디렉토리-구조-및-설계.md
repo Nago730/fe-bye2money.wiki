@@ -142,6 +142,31 @@ export const AppStateProvider = ({ children }: { children: ReactNode }) => {
 
 ---
 
+## 🧩 Provider 계층 구조 흐름
+
+이 프로젝트에서는 전역 Provider를 기능에 따라 명확히 나누고,  
+라우팅 의존성 여부에 따라 **감싸는 순서와 위치**를 다음과 같이 설계했습니다:
+
+```plaintext
+main.tsx  
+└── ThemeProvider (UI 전역 스타일, Emotion 테마)  
+　└── RouterProvider (React Router 컨텍스트)  
+　　└── App.tsx (공통 레이아웃 루트)  
+　　　└── AppStateProvider (useParams 등 Router 의존 상태 관리)  
+　　　　└── DateProvider, ModalProvider ...
+```
+
+### 🔍 설계 목적
+
+- **ThemeProvider**: 모든 UI에 테마와 GlobalStyle 주입 → Router 바깥에 위치  
+- **RouterProvider**: React Router context 제공 → useParams 등 라우터 훅 사용 가능  
+- **AppStateProvider**: `useParams`, `useSearchParams` 등 라우터 훅 의존 가능 → Router 내부에 위치  
+- **개별 Context (Date, Modal)**: `shared/contexts/`에 정의, `AppStateProvider`에서 조합
+
+이 구조는 재사용성과 유연성, 테스트 용이성, 라우팅 의존성 분리를 동시에 만족하는 계층 구조입니다.
+
+---
+
 ## 🧭 설계 기준 요약
 
 | 구분 | 위치 | 설명 |
