@@ -27,9 +27,13 @@
 - [기능/AddTransaction 설계 문서](AddTransaction%20기능%20설계%20문서)
 - [기능/ConfirmDeleteModal 설계 문서](ConfirmDeleteModal%20기능%20설계%20문서)
 
-## 📂파일 & 코드 문서
+## 📂지침서
+- [프로젝트 초기 세팅 지침서 (for AI)](프로젝트-초기-세팅-지침서-for-AI)
+
+## 📂사양서
 - [app 디렉토리 구조 및 Provider 설계](app-디렉토리-구조-및-설계)
 - [shared/styles 파일 코드](shared-styles-파일-코드)
+
 ## 📚 학습 문서
 - [학습/React SPA 디렉토리 구조 및 역할](학습%20React%20SPA%20디렉토리%20구조%20및%20역할)
 - [학습/프론트엔드에서 URL 상태 설계는 왜 중요한가?](학습%20프론트엔드에서%20URL%20상태%20설계는%20왜%20중요한가%3F)
