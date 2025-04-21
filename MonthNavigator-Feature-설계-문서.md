@@ -1,4 +1,3 @@
-````markdown
 # 🧭 MonthNavigator 기능 설계 문서
 
 이 문서는 FSD 구조에 기반한 가계부 프로젝트에서  
@@ -148,5 +147,3 @@ export * from './ui/MonthNavigator';
 | `ArrowButton.tsx` | 공통 버튼 UI 캡슐화 |
 | `MonthNavigator.tsx` | 버튼 + 날짜 UI + 인터랙션 통합 |
 | `index.ts` | feature 단위로 export 관리 |
-
-````
