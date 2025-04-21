@@ -5,7 +5,7 @@
 
 ---
 
-## ✅ global.ts
+## ✅ global.tsx
 
 ```ts
 import { css, Global } from '@emotion/react';
