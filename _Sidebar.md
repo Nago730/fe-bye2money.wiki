@@ -43,4 +43,4 @@
 - [학습/읽기보다 쓰기가 복잡한 이유](학습%20읽기보다%20쓰기가%20복잡한%20이유)
 - [학습/Page와 Feature의 관계 이해](Page와%20Feature의%20관계%20이해)
 - [학습/Emotion 테마 타입 확장](Emotion-테마-타입-확장)
-- [학습/ lib vs utils 차이점 (FSD 기준)](lib-vs-utils-차이점)
+- [학습/lib vs utils 차이점 (FSD 기준)](lib-vs-utils-차이점)
