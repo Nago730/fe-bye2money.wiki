@@ -1,4 +1,3 @@
-```markdown
 # 🧩 Page Tabs 구조 설계 문서
 
 이 문서는 FSD 기반 가계부 프로젝트에서 **탭 메뉴 기능 (features/pageTabs)** 모듈의 전체 구조와 코드 구성을 설명합니다.  
@@ -129,4 +128,3 @@ export const useActiveTab = () => {
 - `SVGR` + `?react` 방식으로 아이콘 import
 - `NavLink` + `.active` 조합으로 탭 상태 구분
 - 전역 theme에서 배경 색상 참조
-```
