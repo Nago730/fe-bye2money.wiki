@@ -30,6 +30,7 @@
 ## 📂지침서
 - [프로젝트 초기 세팅 지침서 (for AI)](프로젝트-초기-세팅-지침서-for-AI)
 - [연월 상태 관리 훅 설계](year&month-State-Management)
+- [Logo Feature 설계 문서](Logo-Feature-설계-문서)
 
 ## 📂사양서
 - [app 디렉토리 구조 및 Provider 설계](app-디렉토리-구조-및-설계)
