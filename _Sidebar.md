@@ -30,7 +30,7 @@
 ## 📂지침서
 - [프로젝트 초기 세팅 지침서 (for AI)](프로젝트-초기-세팅-지침서-for-AI)
 - [연월 상태 관리 훅 설계](year&month-State-Management)
-- [Logo Feature 설계 문서](Logo-Feature-설계-문서)
+- [Logo 기능 설계 문서](Logo-기능-설계-문서)
 - [Month Navigator Feature 설계 문서](MonthNavigator-Feature-설계-문서)
 - [Page Tabs 기능 설계 문서](PageTabs-기능-설계-문서)
 
