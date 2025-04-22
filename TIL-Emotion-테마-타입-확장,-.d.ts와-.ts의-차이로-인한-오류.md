@@ -11,7 +11,7 @@ t.tokens.nuetral.text.default;
 
 - `theme.ts`는 `as const` 처리했고
 - `theme.d.ts`에서 `Theme` 타입을 확장했으며
-- `tsconfig.json`에도 포함시커졌고
+- `tsconfig.json`에도 포함시켰고
 - VSCode 타입 서버도 재시작
 
 에러는 사라지지 않았다.
