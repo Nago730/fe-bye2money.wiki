@@ -1,7 +1,7 @@
 # 🧩 Page Tabs Feature
 
-이 문서는 FSD 기반 가계부 프로젝트에서 **탭 메뉴 기능 (features/pageTabs)** 모듈의 전체 구조와 코드 구성을 설명합니다.  
-탭 메뉴는 URL path에 따라 아이콘만 표시되며, 활성화된 탭에만 배경이 강조됩니다.
+이 문서는 FSD 기반 가계부 프로젝트에서 **탭 메뉴 기능 (features/pageTabs)** 모듈의 전체 코드 구성과 역할을 정리한 문서입니다.  
+탭 메뉴는 URL path에 따라 아이콘만 표시되며, 활성화된 탭에만 배경이 강조되는 구조로 구성됩니다.
 
 ---
 
@@ -11,15 +11,15 @@
 features/
 └── pageTabs/
     ├── ui/
-    │   ├── TabMenu.tsx        # 탭 영역 컨테이너
-    │   └── TabItem.tsx        # 각 탭 항목 (SVG 아이콘 기반)
+    │   ├── TabMenu.tsx
+    │   └── TabItem.tsx
     ├── hooks/
-    │   └── useActiveTab.ts    # URL path로부터 현재 탭 ID를 추출하는 훅 (보조용)
+    │   └── useActiveTab.ts
     ├── model/
-    │   └── tabModel.ts        # 탭 타입 및 label/path 정의
+    │   └── tabModel.ts
     ├── lib/
-    │   └── getTabFromPath.ts  # 경로를 기반으로 탭 ID를 판단하는 순수 함수
-    └── index.ts               # 외부 모듈 export
+    │   └── getTabFromPath.ts
+    └── index.ts
 ```
 
 ---
@@ -29,6 +29,10 @@ features/
 **위치**: `features/pageTabs/ui/TabMenu.tsx`
 
 ```ts
+import styled from '@emotion/styled';
+import { TabItem } from './TabItem';
+import { tabItems } from '../model/tabModel';
+
 const Nav = styled.nav`
   display: flex;
   flex-direction: row;
@@ -47,9 +51,8 @@ export const TabMenu = () => {
 };
 ```
 
-- 탭 전체를 감싸는 container
-- 정렬, gap, 너비 등 레이아웃 지정
-- 탭 리스트를 순회하며 TabItem 렌더링
+- 탭 메뉴 전체를 감싸는 컨테이너 역할
+- 각 탭 정보를 순회하며 `<TabItem />`을 렌더링
 
 ---
 
@@ -58,6 +61,13 @@ export const TabMenu = () => {
 **위치**: `features/pageTabs/ui/TabItem.tsx`
 
 ```ts
+import styled from '@emotion/styled';
+import { NavLink } from 'react-router-dom';
+import { TabItem as TabItemType, TabType } from '../model/tabModel';
+import DocIcon from '@/assets/doc.svg?react';
+import CalendarIcon from '@/assets/calendar.svg?react';
+import ChartIcon from '@/assets/chart.svg?react';
+
 const StyledNavLink = styled(NavLink)`
   display: flex;
   align-items: center;
@@ -70,6 +80,12 @@ const StyledNavLink = styled(NavLink)`
   }
 `;
 
+const tabIcons: Record<TabType, React.FC<React.SVGProps<SVGSVGElement>>> = {
+  transactions: DocIcon,
+  calendar: CalendarIcon,
+  stats: ChartIcon,
+};
+
 export const TabItem = ({ tab }: { tab: TabItemType }) => {
   const Icon = tabIcons[tab.id];
 
@@ -81,9 +97,27 @@ export const TabItem = ({ tab }: { tab: TabItemType }) => {
 };
 ```
 
-- 아이콘만 있는 단일 탭 항목 렌더링
-- `NavLink`로 라우팅되며 `.active` 상태에 따라 스타일 적용
-- 전역 theme에서 활성 배경색 지정
+- 탭 ID에 따라 동적으로 아이콘을 매핑하여 출력
+- 활성화된 경우 테마 색상을 배경으로 사용 (`.active`)
+
+---
+
+## 🔹 useActiveTab.ts
+
+**위치**: `features/pageTabs/hooks/useActiveTab.ts`
+
+```ts
+import { useLocation } from 'react-router-dom';
+import { getTabFromPath } from '../lib/getTabFromPath';
+
+export const useActiveTab = () => {
+  const { pathname } = useLocation();
+  return getTabFromPath(pathname);
+};
+```
+
+- 현재 URL 경로에서 탭 ID를 추출하는 커스텀 훅
+- 외부에서 현재 탭 정보를 필요로 할 때 사용할 수 있음
 
 ---
 
@@ -94,6 +128,12 @@ export const TabItem = ({ tab }: { tab: TabItemType }) => {
 ```ts
 export type TabType = 'transactions' | 'calendar' | 'stats';
 
+export interface TabItem {
+  id: TabType;
+  label: string;
+  path: string;
+}
+
 export const tabItems: TabItem[] = [
   { id: 'transactions', label: '내역', path: '/' },
   { id: 'calendar', label: '달력', path: '/calendar' },
@@ -101,8 +141,8 @@ export const tabItems: TabItem[] = [
 ];
 ```
 
-- 탭 ID, label, path 정보를 가진 정적 모델 정의
-- 반복 렌더링 및 탐색 매핑에 사용됨
+- 탭 ID, 라벨, 라우트 경로 정보를 포함한 모델
+- 반복 렌더링 및 라우팅 경로 매핑에 활용
 
 ---
 
@@ -111,6 +151,8 @@ export const tabItems: TabItem[] = [
 **위치**: `features/pageTabs/lib/getTabFromPath.ts`
 
 ```ts
+import { TabType } from '../model/tabModel';
+
 export const getTabFromPath = (path: string): TabType => {
   if (path.startsWith('/calendar')) return 'calendar';
   if (path.startsWith('/stats')) return 'stats';
@@ -118,31 +160,27 @@ export const getTabFromPath = (path: string): TabType => {
 };
 ```
 
-- 현재 URL path를 기반으로 탭 타입을 판별
-- 탭 활성화 상태 계산 등에 활용됨
+- URL 경로 문자열을 기반으로 현재 탭 ID를 추론하는 순수 함수
+- `useActiveTab` 훅 또는 기타 UI 활성화 로직에서 사용됨
 
 ---
 
-## 🔹 useActiveTab.ts
+## 🔹 index.ts
 
-**위치**: `features/pageTabs/hooks/useActiveTab.ts`
+**위치**: `features/pageTabs/index.ts`
 
 ```ts
-export const useActiveTab = () => {
-  const { pathname } = useLocation();
-  return getTabFromPath(pathname);
-};
+export { TabMenu } from './ui/TabMenu';
+export * from './model/tabModel';
 ```
 
-- React Router의 location에서 현재 path 추출
-- `getTabFromPath()`와 결합하여 현재 탭 ID를 반환
-- 외부에서 탭 상태를 파악할 때 사용
+- 외부에서 pageTabs 기능을 import할 수 있도록 entry 역할을 함
 
 ---
 
 ## ✅ 요약
 
-- Emotion의 `styled` 사용
-- `SVGR` + `?react` 방식으로 아이콘 import
-- `NavLink` + `.active` 조합으로 탭 상태 구분
-- 전역 theme에서 배경 색상 참조
+- Emotion의 `styled`로 UI 스타일을 구성
+- `SVGR + ?react` 방식으로 SVG 아이콘을 컴포넌트화
+- `NavLink` + `.active`를 이용한 탭 활성화 처리
+- 전역 `theme`의 디자인 토큰을 활용한 스타일 일관성 유지
