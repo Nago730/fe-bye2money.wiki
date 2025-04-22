@@ -1,3 +1,4 @@
+````markdown
 # 🧭 MonthNavigator 기능 설계 문서
 
 이 문서는 FSD 구조 기반 가계부 프로젝트에서  
@@ -119,6 +120,49 @@ export const MonthNavigator = () => {
     </Container>
   );
 };
+
+const Container = styled.div`
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 24px;
+`;
+
+const DateDisplay = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+`;
+
+const SubText = styled.span`
+  ${({ theme }) => {
+    const light14 = theme.typography.light14;
+
+    return css`
+      font-family: ${light14.fontFamily};
+      font-size: ${light14.fontSize};
+      line-height: ${light14.lineHeight};
+      font-weight: ${light14.fontWeight};
+      color: ${theme.nuetral.text.default};
+    `;
+  }}
+`;
+
+const MonthText = styled.span`
+  ${({ theme }) => {
+    const serif48 = theme.typography.serif48;
+
+    return css`
+      font-family: ${serif48.fontFamily};
+      font-size: ${serif48.fontSize};
+      line-height: ${serif48.lineHeight};
+      font-weight: ${serif48.fontWeight};
+      color: ${theme.nuetral.text.default};
+    `;
+  }}
+`;
+
 ```
 
 - 좌우 화살표 버튼과 현재 연월을 표시하는 UI
@@ -148,3 +192,5 @@ export * from './ui/MonthNavigator';
 | `ArrowButton.tsx` | 공통 버튼 컴포넌트 추출 |
 | `MonthNavigator.tsx` | 월 내비게이션 UI 조립 |
 | `index.ts` | 기능 단위의 외부 진입점 역할 |
+
+````
