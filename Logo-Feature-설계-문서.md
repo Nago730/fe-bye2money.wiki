@@ -85,7 +85,7 @@ export const Logo = () => {
 };
 ```
 
-- 두 줄 텍스트로 구성된 로고
+- 두 개의 텍스트로 구성된 로고
 - Emotion 기반 테마 적용 (`theme.typography.serif48`)
 - 클릭 시 `useRefresh()` 훅 실행
 
