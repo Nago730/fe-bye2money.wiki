@@ -45,3 +45,6 @@
 - [학습/Page와 Feature의 관계 이해](Page와%20Feature의%20관계%20이해)
 - [학습/Emotion 테마 타입 확장](Emotion-테마-타입-확장)
 - [학습/lib vs utils 차이점 (FSD 기준)](lib-vs-utils-차이점)
+
+## 🛠️ 문제 해결
+- [SVG 컴포넌트 사용 문제 해결 기록](SVG-컴포넌트-사용-문제-해결-기록)
