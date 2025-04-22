@@ -49,7 +49,7 @@ export const useRefresh = () => {
 ```ts
 import { useRefresh } from '../hooks/useRefresh';
 import styled from '@emotion/styled';
-import { css, useTheme } from '@emotion/react';
+import { css } from '@emotion/react';
 
 const LogoContainer = styled.div\`
   display: flex;
@@ -61,7 +61,7 @@ const LogoContainer = styled.div\`
 
 const LogoText = styled.span\`
   \${({ theme }) => {
-    const serif = theme.typography.serif48;
+    const serif = theme.typography.serif24;
 
     return css\`
       font-family: \${serif.fontFamily};
@@ -85,8 +85,8 @@ export const Logo = () => {
 };
 ```
 
-- 두 개의 텍스트로 구성된 로고
-- Emotion 기반 테마 적용 (`theme.typography.serif48`)
+- 두 줄 텍스트로 구성된 로고
+- Emotion 기반 테마 적용 (`theme.typography.serif24`)
 - 클릭 시 `useRefresh()` 훅 실행
 
 ---
