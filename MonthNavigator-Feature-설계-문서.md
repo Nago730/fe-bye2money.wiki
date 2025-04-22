@@ -1,7 +1,7 @@
 # 🧭 MonthNavigator 기능 설계 문서
 
-이 문서는 FSD 구조에 기반한 가계부 프로젝트에서  
-**월 변경 기능 (Month Navigation)** 을 담당하는 `features/changeMonth` 모듈의 구조와 역할을 문서화한 것입니다.
+이 문서는 FSD 구조 기반 가계부 프로젝트에서  
+**월 변경 기능 (Month Navigation)** 을 담당하는 `features/changeMonth` 모듈의 구조와 역할을 문서화한 자료입니다.
 
 ---
 
@@ -11,11 +11,11 @@
 features/
 └── changeMonth/
     ├── hooks/
-    │   └── useChangeMonth.ts       # 월 증감 로직만 담당
+    │   └── useChangeMonth.ts       # 월 증감 로직 정의
     ├── ui/
-    │   ├── MonthNavigator.tsx      # 좌우 버튼 + 날짜 표시 UI
-    │   └── ArrowButton.tsx         # 공통 버튼 UI 추출
-    └── index.ts                    # 외부 노출용 통합 export
+    │   ├── MonthNavigator.tsx      # 월 내비게이션 UI 구현
+    │   └── ArrowButton.tsx         # 재사용 가능한 버튼 컴포넌트
+    └── index.ts                    # 기능 모듈 외부 노출
 ```
 
 ---
@@ -46,8 +46,8 @@ export const useChangeMonth = () => {
 };
 ```
 
-- URL 쿼리 파라미터 기반으로 월 증감 처리
-- 상태는 `shared/hooks/useDateParams` 훅에 위임
+- URL 파라미터 기반으로 월 정보를 증감하는 로직을 포함
+- 실제 상태 변경은 `useDateParams` 훅에 위임
 
 ---
 
@@ -76,8 +76,8 @@ const StyledButton = styled.button`
 `;
 ```
 
-- 화살표 버튼을 재사용 가능한 UI 컴포넌트로 분리
-- 고정된 크기, 중앙 정렬 스타일 캡슐화
+- Emotion으로 스타일링된 버튼 컴포넌트
+- 내부 콘텐츠는 외부에서 `children`으로 주입받으며, `button` 기본 속성을 전개
 
 ---
 
@@ -108,9 +108,9 @@ export const MonthNavigator = () => {
       </ArrowButton>
 
       <DateDisplay>
-        <YearText theme={theme}>{year}</YearText>
-        <MonthText theme={theme}>{month}</MonthText>
-        <MonthEngText theme={theme}>{engMonth}</MonthEngText>
+        <SubText>{year}</SubText>
+        <MonthText>{month}</MonthText>
+        <SubText>{engMonth}</SubText>
       </DateDisplay>
 
       <ArrowButton onClick={nextMonth} aria-label="다음 달">
@@ -121,8 +121,8 @@ export const MonthNavigator = () => {
 };
 ```
 
-- 좌우 월 전환 버튼 + 연월 정보 표시 UI
-- 날짜 상태는 `useDateParams`, 버튼 동작은 `useChangeMonth`에 위임
+- 좌우 화살표 버튼과 현재 연월을 표시하는 UI
+- 날짜 계산 및 상태 변경은 각 훅을 통해 연결됨
 
 ---
 
@@ -135,15 +135,16 @@ export * from './hooks/useChangeMonth';
 export * from './ui/MonthNavigator';
 ```
 
-- 외부에서는 단순히 `features/changeMonth`만 import하면 사용 가능
+- 기능을 모듈 단위로 외부에 export
+- 다른 레이어에서 `features/changeMonth`만 import하면 사용 가능
 
 ---
 
 ## ✅ 역할 요약
 
-| 파일 | 책임 |
+| 파일 | 역할 |
 |------|------|
-| `useChangeMonth.ts` | 연/월 증감 로직 추상화 |
-| `ArrowButton.tsx` | 공통 버튼 UI 캡슐화 |
-| `MonthNavigator.tsx` | 버튼 + 날짜 UI + 인터랙션 통합 |
-| `index.ts` | feature 단위로 export 관리 |
+| `useChangeMonth.ts` | 월 증감 로직 정의 및 상태 변경 호출 |
+| `ArrowButton.tsx` | 공통 버튼 컴포넌트 추출 |
+| `MonthNavigator.tsx` | 월 내비게이션 UI 조립 |
+| `index.ts` | 기능 단위의 외부 진입점 역할 |
