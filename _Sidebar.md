@@ -33,7 +33,7 @@
 - [Logo 기능 설계 문서](Logo-기능-설계-문서)
 - [Month Navigator Feature 설계 문서](MonthNavigator-Feature-설계-문서)
 - [Page Tabs 기능 설계 문서](PageTabs-기능-설계-문서)
-- [Transaction Entity](Transaction-Entity-설계-문서))
+- [Transaction Entity](Transaction-Entity-설계-문서)
 
 ## 📂사양서
 - [app 디렉토리 구조 및 Provider 설계](app-디렉토리-구조-및-설계)
